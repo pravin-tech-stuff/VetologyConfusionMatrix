@@ -1,0 +1,8 @@
+python -m venv venv
+
+.\venv\Scripts\activate
+
+python gpt_test.py 
+
+
+python ph.py
