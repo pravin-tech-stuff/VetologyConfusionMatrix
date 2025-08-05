@@ -1,2 +1,5 @@
 venv/
 .env
+gpt_test.py
+Prompt_test.py
+gemini_test.py
