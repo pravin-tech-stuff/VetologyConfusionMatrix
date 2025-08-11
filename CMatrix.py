@@ -5,7 +5,7 @@ import glob
 from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score
 
 def find_latest_ai_scores_file():
-    # Pattern to match the AI scores files
+    # Pattern to match the AI scores files. Will be interested in the last generated file assuming that has the latest scoring (both manual as well as AI)
     pattern = "ConfusionMatrix_Pravin_with_AI_scores_*.xlsx"
     files = glob.glob(pattern)
     
@@ -162,9 +162,6 @@ def create_confusion_matrix_summary():
     print(summary_df.to_string(index=False))
 
 def main():
-    """
-    Main function to run the confusion matrix analysis.
-    """
     create_confusion_matrix_summary()
 
 if __name__ == "__main__":
