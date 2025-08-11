@@ -5,18 +5,18 @@ from dotenv import load_dotenv
 from openai import OpenAI
 import time
 
-# Load environment variables
+# Loading environment variables
 load_dotenv()
 
 # Initialize OpenAI client
 api_key = os.getenv("OPENAI_API_KEY")
 client = OpenAI()
 
-# Load the prompt config file
+# Load the prompt config file. There are 21 classifiers in this file
 with open('classifier_prompts.json', 'r') as f:
     prompts = json.load(f)
 
-# Convert prompts to dictionary format
+# Getting all the prompts from the configuration file into a dictionary
 prompt_dict = {}
 for item in prompts:
     prompt_dict.update(item)
@@ -26,11 +26,12 @@ def classify_finding(finding_text, classifier_name):
     Classify a finding using the specified classifier.
     
     Args:
-        finding_text (str): The radiologist finding text
+        finding_text (str): The radiologist finding column text for each case id.
         classifier_name (str): Name of the classifier to use
         
     Returns:
         str: Classification result (positive, negative, or unknown)
+        I will consider all the unknowns as negatives while creating the confusion matrix.
     """
     if classifier_name not in prompt_dict:
         print(f"Warning: Classifier '{classifier_name}' not found in prompts")
@@ -125,9 +126,6 @@ def process_excel_file(excel_file_path, output_file_path=None):
     print("Processing complete!")
 
 def main():
-    """
-    Main function to run the AI classifier.
-    """
     excel_file = "ConfusionMatrix_Pravin.xlsx"
     
     if not os.path.exists(excel_file):
